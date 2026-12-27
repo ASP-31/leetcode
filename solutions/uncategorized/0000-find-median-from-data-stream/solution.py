@@ -3,30 +3,24 @@
 # Difficulty: Hard
 # Language: python3
 
+import heapq
 class MedianFinder:
 
     def __init__(self):
-        self.nums = []
-        
-        
+        self.small=[]
+        self.large=[]
 
     def addNum(self, num: int) -> None:
-        self.nums.append(num)
-        self.nums.sort()
+        heapq.heappush(self.small,-num)
+        heapq.heappush(self.large, -heapq.heappop(self.small))
+        if len(self.small) < len(self.large):
+            heapq.heappush(self.small, -heapq.heappop(self.large))
 
     def findMedian(self) -> float:
-        n = len(self.nums)
+        if len(self.small) > len(self.large):
+            return -self.small[0]
 
-        if n == 0:
-           return None
-
-        if n % 2 == 1:
-           return self.nums[n // 2]
-        else:
-            mid = n // 2
-            return (self.nums[mid - 1] + self.nums[mid]) / 2
-        
-
+        return (-self.small[0] + self.large[0]) / 2
 
 # Your MedianFinder object will be instantiated and called as such:
 # obj = MedianFinder()
